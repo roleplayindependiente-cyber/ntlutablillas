@@ -1,6 +1,6 @@
 /* =========================================
    FUENTES
-   Coloca este import al principio del CSS.
+   Coloca el import al principio del CSS.
    El foro ya carga Font Awesome y Game Icons.
    ========================================= */
 
@@ -9,135 +9,160 @@
 
 /* =========================================
    00 · VARIABLES Y CONTENEDOR
-   Todos los colores proceden del foro.
+   OSCURO PERMANENTE
    ========================================= */
 
-.ntlu-rol00 {
+.ntlu-rol00.ntlu-rol00 {
 
-  /* COLOR DEL GRUPO
-     Primero usa --group; si no existe, usa --c1.
-     --accent1 es el respaldo fuera de un post de personaje. */
-  --color-grupo: var(--group, var(--c1, var(--accent1)));
+  /* ÚNICO COLOR HEREDADO DEL FORO: grupo del personaje.
+     El último color es un respaldo fuera del foro. */
+  --ntlu-color-grupo: var(--group, var(--c1, #986f85));
 
-  /* FONDO GENERAL */
-  --fondo: var(--dbckg1);
+  /* FONDO GENERAL: carbón fijo */
+  --ntlu-fondo: #19191d;
 
-  /* Matices del grupo sobre el fondo.
-     Sube los porcentajes para intensificar el color. */
-  --halo-malva: color-mix(
-    in srgb, var(--color-grupo) 9%, transparent
+  /* HALOS DEL GRUPO
+     Porcentajes bajos para mantener la base oscura.
+     Puedes aumentarlos si quieres más color. */
+  --ntlu-halo-malva: color-mix(
+    in srgb, var(--ntlu-color-grupo) 16%, transparent
   );
-  --halo-verde: color-mix(
-    in srgb, var(--color-grupo) 6%, transparent
-  );
-
-  /* BORDE EXTERIOR */
-  --borde-malva: color-mix(
-    in srgb, var(--color-grupo) 45%, var(--border1-c)
-  );
-  --borde-verde: color-mix(
-    in srgb, var(--color-grupo) 25%, var(--border1-c)
-  );
-  --sombra-exterior: var(--trans-o);
-
-  /* TÍTULO: acento del grupo mezclado con el texto del tema */
-  --titulo: color-mix(
-    in srgb, var(--color-grupo) 20%, var(--title)
-  );
-  --brillo-titulo: color-mix(
-    in srgb, var(--color-grupo) 20%, transparent
+  --ntlu-halo-verde: color-mix(
+    in srgb, var(--ntlu-color-grupo) 9%, transparent
   );
 
-  /* ICONO Y LÍNEA DEL HEADER */
-  --icono: color-mix(
-    in srgb, var(--color-grupo) 65%, var(--subtitle)
+  /* BORDE EXTERIOR Y SOMBRA */
+  --ntlu-borde-malva: color-mix(
+    in srgb, var(--ntlu-color-grupo) 45%, #96838e
   );
-  --linea-header: color-mix(
-    in srgb, var(--color-grupo) 40%, var(--border1-c)
+  --ntlu-borde-verde: #68767b;
+  --ntlu-sombra-exterior: #00000055;
+
+  /* TÍTULO: tono claro con un matiz del grupo */
+  --ntlu-titulo: color-mix(
+    in srgb, var(--ntlu-color-grupo) 25%, #e6cbd8
+  );
+  --ntlu-brillo-titulo: color-mix(
+    in srgb, var(--ntlu-color-grupo) 25%, transparent
   );
 
-  /* DATOS: etiquetas coloreadas y valores legibles */
-  --etiquetas: color-mix(
-    in srgb, var(--color-grupo) 30%, var(--title)
+  /* ICONO Y LÍNEA DEL ENCABEZADO */
+  --ntlu-icono: color-mix(
+    in srgb, var(--ntlu-color-grupo) 45%, #a8bdbd
   );
-  --texto-datos: var(--subtitle);
-  --linea-datos: var(--linea-header);
+  --ntlu-linea-header: color-mix(
+    in srgb, var(--ntlu-color-grupo) 35%, #8f7d87
+  );
 
-  /* FONDO DEL POST
-     --trans-c ya es translúcido y cambia con el tema.
-     Este porcentaje regula la intensidad de ese velo:
-     0% = invisible; 100% = intensidad original del foro. */
-  --fondo-post: var(--trans-c);
-  --opacidad-post: 70%;
+  /* DATOS */
+  --ntlu-etiquetas: color-mix(
+    in srgb, var(--ntlu-color-grupo) 20%, #c9d7dd
+  );
+  --ntlu-texto-datos: #e5e1e7;
+  --ntlu-linea-datos: #897b88;
+
+  /* POST TRANSLÚCIDO
+     0.035 equivale a 3.5% de opacidad del velo blanco.
+     El fondo de la tablilla se ve a través del resto.
+
+     0.02 = más integrado con el fondo.
+     0.06 = panel más claro y visible. */
+  --ntlu-opacidad-post: 0.035;
+  --ntlu-fondo-post: rgb(
+    255 255 255 / var(--ntlu-opacidad-post)
+  );
+
+  /* Reflejo muy suave sobre el panel */
+  --ntlu-reflejo-post: #ffffff04;
 
   /* BORDE Y TEXTO DEL POST */
-  --borde-post: color-mix(
-    in srgb, var(--subtitle) 20%, transparent
-  );
-  --texto-post: var(--subtitle);
-  --sombra-texto: var(--trans-o);
+  --ntlu-borde-post: #d3bac233;
+  --ntlu-texto-post: #eee9ed;
+  --ntlu-sombra-texto: #00000099;
 
-  /* NEGRITAS: acento del grupo con mayor contraste */
-  --texto-enfasis: color-mix(
-    in srgb, var(--color-grupo) 25%, var(--title)
+  /* NEGRITAS: acento aclarado para que sea legible */
+  --ntlu-texto-enfasis: color-mix(
+    in srgb, var(--ntlu-color-grupo) 30%, #ead6e1
   );
 
-  /* PIE: fondo del tema teñido suavemente por el grupo */
-  --fondo-pie: linear-gradient(
-    to right,
-    color-mix(in srgb, var(--color-grupo) 12%, var(--dbckg2)),
-    color-mix(in srgb, var(--color-grupo) 6%, var(--dbckg2))
-  );
-  --linea-pie: var(--linea-header);
-  --nombre: var(--title);
+  /* PIE: base oscura independiente */
+  --ntlu-fondo-pie: #151e22;
 
-  /* ARO DE LA FOTO */
-  --aro-foto: linear-gradient(
-    120deg, var(--color-grupo), var(--icono)
+  /* Degradado del grupo sobre la base del pie */
+  --ntlu-acento-pie: color-mix(
+    in srgb, var(--ntlu-color-grupo) 24%, transparent
+  );
+  --ntlu-acento-pie-suave: color-mix(
+    in srgb, var(--ntlu-color-grupo) 4%, transparent
   );
 
-  /* MEDIDAS */
-  --ancho: 475px;
-  --tamano-titulo: 20px;
-  --tamano-rol: 14px;
-  --tamano-datos: 12px;
-  --interlineado: 1.85;
-  --radio: 20px;
+  /* Profundidad y línea superior del pie */
+  --ntlu-sombra-pie: #00000026;
+  --ntlu-linea-pie: color-mix(
+    in srgb, var(--ntlu-color-grupo) 30%, #6c8186
+  );
+  --ntlu-nombre: #eee9ed;
+
+  /* FOTO: aro claro y separación oscura */
+  --ntlu-aro-foto: color-mix(
+    in srgb, var(--ntlu-color-grupo) 40%, #dfc7d2
+  );
+  --ntlu-separacion-foto: #11161b;
+  --ntlu-brillo-foto: #ead6e126;
+  --ntlu-sombra-foto: #00000055;
+
+  /* FILTRO NOSTÁLGICO EN COLOR
+     Calidez suave, saturación moderada y contraste atenuado.
+     Sustituye todo el valor por none para quitarlo. */
+  --ntlu-filtro-foto:
+    sepia(.24)
+    saturate(.82)
+    contrast(.92)
+    brightness(1.06);
+
+  /* MEDIDAS Y TIPOGRAFÍA */
+  --ntlu-ancho: 475px;
+  --ntlu-tamano-titulo: 20px;
+  --ntlu-tamano-rol: 14px;
+  --ntlu-tamano-datos: 12px;
+  --ntlu-interlineado: 1.85;
+  --ntlu-radio: 20px;
 
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
+  color-scheme: dark;
 
   width: 100%;
-  max-width: min(var(--ancho), 475px);
+  max-width: min(var(--ntlu-ancho), 475px);
   min-width: 0;
   margin: 24px auto;
   padding: 0;
   overflow: hidden;
 
   border: 1px solid transparent;
-  border-radius: var(--radio);
+  border-radius: var(--ntlu-radio);
 
   background:
     linear-gradient(
       125deg,
-      var(--halo-malva),
+      var(--ntlu-halo-malva),
       transparent 40%,
-      var(--halo-verde)
+      var(--ntlu-halo-verde)
     ) padding-box,
     linear-gradient(
-      var(--fondo),
-      var(--fondo)
+      var(--ntlu-fondo),
+      var(--ntlu-fondo)
     ) padding-box,
     linear-gradient(
       120deg,
-      var(--borde-malva),
-      var(--borde-verde)
-    ) border-box;
+      var(--ntlu-borde-malva),
+      var(--ntlu-borde-verde)
+    ) border-box !important;
 
-  box-shadow: 0 12px 35px var(--sombra-exterior);
+  box-shadow: 0 12px 35px var(--ntlu-sombra-exterior);
 
-  color: var(--texto-post);
+  color: var(--ntlu-texto-post) !important;
   font-family: 'Poppins', sans-serif;
   font-size: 14px;
   font-weight: 400;
@@ -151,24 +176,23 @@
   isolation: isolate;
 }
 
-.ntlu-rol00 *,
-.ntlu-rol00 *::before,
-.ntlu-rol00 *::after {
+.ntlu-rol00.ntlu-rol00 *,
+.ntlu-rol00.ntlu-rol00 *::before,
+.ntlu-rol00.ntlu-rol00 *::after {
   box-sizing: border-box;
 }
 
 
 /* SALTOS DEL EDITOR
    Evita espacios adicionales entre las secciones
-   y debajo del pie de página.
-   No elimina los saltos del texto del rol. */
+   y debajo del pie. Conserva los saltos del rol. */
 
-.ntlu-rol00 > br,
-.ntlu-rol00 .ntlu-rol01 > br,
-.ntlu-rol00 .ntlu-rol04 > br,
-.ntlu-rol00 .ntlu-rol05 > br,
-.ntlu-rol00 .ntlu-rol09 > br,
-.ntlu-rol00 .ntlu-rol10 > br {
+.ntlu-rol00.ntlu-rol00 > br,
+.ntlu-rol00.ntlu-rol00 .ntlu-rol01 > br,
+.ntlu-rol00.ntlu-rol00 .ntlu-rol04 > br,
+.ntlu-rol00.ntlu-rol00 .ntlu-rol05 > br,
+.ntlu-rol00.ntlu-rol00 .ntlu-rol09 > br,
+.ntlu-rol00.ntlu-rol00 .ntlu-rol10 > br {
   display: none;
 }
 
@@ -177,11 +201,12 @@
    01 · ENCABEZADO
    ========================================= */
 
-.ntlu-rol00 .ntlu-rol01 {
+.ntlu-rol00.ntlu-rol00 .ntlu-rol01 {
   position: relative;
   margin: 0 20px;
   padding: 76px 8px 20px;
-  border-bottom: 1px solid var(--linea-header);
+
+  border-bottom: 1px solid var(--ntlu-linea-header);
   text-align: center;
 }
 
@@ -190,7 +215,7 @@
    02 · ICONO EDITABLE DESDE EL HTML
    ========================================= */
 
-.ntlu-rol00 .ntlu-rol02 {
+.ntlu-rol00.ntlu-rol00 .ntlu-rol02 {
   position: absolute;
   top: 18px;
   left: 50%;
@@ -201,15 +226,15 @@
   width: 76px;
   height: 64px;
 
-  color: var(--icono);
+  color: var(--ntlu-icono);
   opacity: .62;
   font-size: 58px;
   line-height: 1;
   pointer-events: none;
 }
 
-/* Conserva el color y tamaño del contenedor del icono. */
-.ntlu-rol00 .ntlu-rol02 > i {
+/* Conserva el color y tamaño del icono. */
+.ntlu-rol00.ntlu-rol00 .ntlu-rol02 > i {
   color: inherit;
   font-size: inherit;
   line-height: inherit;
@@ -217,8 +242,8 @@
 
 /* Estrellas decorativas.
    Elimina estas dos reglas si no las quieres. */
-.ntlu-rol00 .ntlu-rol02::before,
-.ntlu-rol00 .ntlu-rol02::after {
+.ntlu-rol00.ntlu-rol00 .ntlu-rol02::before,
+.ntlu-rol00.ntlu-rol00 .ntlu-rol02::after {
   content: '✦';
   position: absolute;
   right: 0;
@@ -226,7 +251,7 @@
   font: 23px/1 Georgia, serif;
 }
 
-.ntlu-rol00 .ntlu-rol02::after {
+.ntlu-rol00.ntlu-rol00 .ntlu-rol02::after {
   top: 40px;
   right: 5px;
   font-size: 12px;
@@ -238,13 +263,13 @@
    Los títulos largos ocupan más líneas.
    ========================================= */
 
-.ntlu-rol00 .ntlu-rol03 {
+.ntlu-rol00.ntlu-rol00 .ntlu-rol03 {
   position: relative;
   margin: 0;
-  color: var(--titulo);
 
+  color: var(--ntlu-titulo) !important;
   font-family: 'Lora', Georgia, serif;
-  font-size: clamp(18px, var(--tamano-titulo), 20px);
+  font-size: clamp(18px, var(--ntlu-tamano-titulo), 20px);
   font-style: italic;
   font-weight: 500;
   line-height: 1.5;
@@ -254,8 +279,8 @@
   text-wrap: balance;
 
   text-shadow:
-    0 2px 2px var(--sombra-texto),
-    0 0 12px var(--brillo-titulo);
+    0 2px 2px var(--ntlu-sombra-texto),
+    0 0 12px var(--ntlu-brillo-titulo);
 }
 
 
@@ -263,7 +288,7 @@
    04 · FILA DE DATOS
    ========================================= */
 
-.ntlu-rol00 .ntlu-rol04 {
+.ntlu-rol00.ntlu-rol00 .ntlu-rol04 {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   margin: 0;
@@ -273,24 +298,24 @@
 
 /* 05 · COLUMNAS DE DATOS */
 
-.ntlu-rol00 .ntlu-rol05 {
+.ntlu-rol00.ntlu-rol00 .ntlu-rol05 {
   min-width: 0;
 }
 
-.ntlu-rol00 .ntlu-rol05 + .ntlu-rol05 {
+.ntlu-rol00.ntlu-rol00 .ntlu-rol05 + .ntlu-rol05 {
   margin-left: 14px;
   padding-left: 14px;
-  border-left: 1px solid var(--linea-datos);
+  border-left: 1px solid var(--ntlu-linea-datos);
 }
 
 
-/* 06 · ETIQUETAS: LUGAR, FECHA Y EN COMPAÑÍA DE */
+/* 06 · ETIQUETAS */
 
-.ntlu-rol00 .ntlu-rol06 {
+.ntlu-rol00.ntlu-rol00 .ntlu-rol06 {
   display: block;
   margin: 0 0 4px;
 
-  color: var(--etiquetas);
+  color: var(--ntlu-etiquetas) !important;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 1.8px;
@@ -298,75 +323,92 @@
 }
 
 
-/* 07 · VALORES DE LOS DATOS */
+/* 07 · VALORES DE LUGAR Y FECHA */
 
-.ntlu-rol00 .ntlu-rol07 {
+.ntlu-rol00.ntlu-rol00 .ntlu-rol07 {
   margin: 0;
-  color: var(--texto-datos);
-  font-size: var(--tamano-datos);
+  color: var(--ntlu-texto-datos) !important;
+  font-size: var(--ntlu-tamano-datos);
   line-height: 1.7;
-  text-shadow: 0 1px 2px var(--sombra-texto);
+  text-shadow: 0 1px 2px var(--ntlu-sombra-texto);
 }
 
 
 /* =========================================
-   08 · POST SIN <p>
+   08 · POST TRANSLÚCIDO SIN <p>
 
    Escribe directamente dentro del div.
    Separa los párrafos con una línea vacía.
-   Solo el fondo tiene transparencia.
+   La transparencia afecta al fondo, no al texto.
    ========================================= */
 
-.ntlu-rol00 .ntlu-rol08 {
+.ntlu-rol00.ntlu-rol00 .ntlu-rol08 {
   margin: 0 12px 18px;
   padding: 22px 20px;
 
-  border: 1px solid var(--borde-post);
+  border: 1px solid var(--ntlu-borde-post);
   border-radius: 10px;
 
-  background: color-mix(
-    in srgb,
-    var(--fondo-post) var(--opacidad-post),
-    transparent
-  );
+  /* Ambas capas son transparentes.
+     No hay una base opaca tapando la tablilla. */
+  background:
+    linear-gradient(
+      135deg,
+      var(--ntlu-reflejo-post),
+      transparent 65%
+    ),
+    var(--ntlu-fondo-post) !important;
 
-  color: var(--texto-post);
+  opacity: 1;
+  color: var(--ntlu-texto-post) !important;
   white-space: pre-line;
-  font-size: max(14px, var(--tamano-rol));
-  line-height: var(--interlineado);
-  text-shadow: 0 1px 2px var(--sombra-texto);
+  font-size: max(14px, var(--ntlu-tamano-rol));
+  line-height: var(--ntlu-interlineado);
+  text-shadow: 0 1px 2px var(--ntlu-sombra-texto);
 }
 
-/* NEGRITAS: color del grupo mezclado con el texto del tema. */
-.ntlu-rol00 .ntlu-rol08 b,
-.ntlu-rol00 .ntlu-rol08 strong {
-  color: var(--texto-enfasis);
+/* NEGRITAS: acento del grupo aclarado */
+.ntlu-rol00.ntlu-rol00 .ntlu-rol08 b,
+.ntlu-rol00.ntlu-rol00 .ntlu-rol08 strong {
+  color: var(--ntlu-texto-enfasis) !important;
   font-weight: 600;
 }
 
 
 /* =========================================
-   09 · PIE DE PÁGINA CONDICIONAL
+   09 · PIE DE PÁGINA CON DEGRADADO
 
    Aparece con nombre, foto o ambos.
    Sin ninguno, desaparece completamente.
    ========================================= */
 
-.ntlu-rol00 .ntlu-rol09 {
+.ntlu-rol00.ntlu-rol00 .ntlu-rol09 {
   display: none;
   align-items: center;
   gap: 18px;
 
   margin: 0;
   padding: 20px 24px;
+  border-top: 1px solid var(--ntlu-linea-pie);
 
-  border-top: 1px solid var(--linea-pie);
-  background: var(--fondo-pie);
+  /* Sombra vertical + matiz del grupo + base oscura */
+  background:
+    linear-gradient(
+      to bottom,
+      transparent,
+      var(--ntlu-sombra-pie)
+    ),
+    linear-gradient(
+      115deg,
+      var(--ntlu-acento-pie),
+      var(--ntlu-acento-pie-suave) 75%
+    ),
+    var(--ntlu-fondo-pie) !important;
 }
 
 /* Activa el pie cuando tiene contenido. */
-.ntlu-rol00 .ntlu-rol09:has(.ntlu-rol11:not(:empty)),
-.ntlu-rol00 .ntlu-rol09:has(.ntlu-rol12[src]:not([src='']):not([hidden])) {
+.ntlu-rol00.ntlu-rol00 .ntlu-rol09:has(.ntlu-rol11:not(:empty)),
+.ntlu-rol00.ntlu-rol00 .ntlu-rol09:has(.ntlu-rol12[src]:not([src='']):not([hidden])) {
   display: flex;
 }
 
@@ -378,13 +420,13 @@
    la etiqueta "En compañía de".
    ========================================= */
 
-.ntlu-rol00 .ntlu-rol10 {
+.ntlu-rol00.ntlu-rol00 .ntlu-rol10 {
   display: none;
   flex: 1;
   min-width: 0;
 }
 
-.ntlu-rol00 .ntlu-rol10:has(.ntlu-rol11:not(:empty)) {
+.ntlu-rol00.ntlu-rol00 .ntlu-rol10:has(.ntlu-rol11:not(:empty)) {
   display: block;
 }
 
@@ -392,31 +434,31 @@
 /* =========================================
    11 · NOMBRE DEL PERSONAJE
 
-   Para quitarlo, deja el div vacío:
+   Para quitarlo, deja el div vacío,
    sin espacios, saltos ni etiquetas dentro.
    ========================================= */
 
-.ntlu-rol00 .ntlu-rol11 {
+.ntlu-rol00.ntlu-rol00 .ntlu-rol11 {
   display: block;
   margin: 0;
 
-  color: var(--nombre);
+  color: var(--ntlu-nombre) !important;
   font-size: 16px;
   font-weight: 400;
   line-height: 1.6;
 
-  text-shadow: 0 1px 2px var(--sombra-texto);
+  text-shadow: 0 1px 2px var(--ntlu-sombra-texto);
 }
 
 
 /* =========================================
-   12 · FOTO CIRCULAR OPCIONAL
+   12 · FOTO CIRCULAR CON FILTRO NOSTÁLGICO
 
-   90 × 90px, incluidos los bordes.
-   A la derecha incluso cuando no hay nombre.
+   90 × 90px, incluidos el borde y la separación.
+   El aro claro contrasta con el fondo del pie.
    ========================================= */
 
-.ntlu-rol00 .ntlu-rol12 {
+.ntlu-rol00.ntlu-rol00 .ntlu-rol12 {
   display: block;
   flex: 0 0 90px;
   align-self: flex-end;
@@ -429,18 +471,26 @@
   margin: 0;
   margin-left: auto;
 
-  /* El degradado se muestra a través del borde transparente. */
-  border: 2px solid transparent;
-  background: var(--aro-foto) border-box;
+  /* Separación entre la fotografía y su aro */
+  padding: 3px;
+  border: 2px solid var(--ntlu-aro-foto);
   border-radius: 50%;
+  background: var(--ntlu-separacion-foto);
 
+  /* Separación exterior, brillo discreto y profundidad */
+  box-shadow:
+    0 0 0 2px var(--ntlu-separacion-foto),
+    0 0 0 3px var(--ntlu-brillo-foto),
+    0 5px 14px var(--ntlu-sombra-foto);
+
+  filter: var(--ntlu-filtro-foto);
   object-fit: cover;
   object-position: center;
 }
 
-/* Sin enlace o con hidden: desaparece sin ocupar espacio. */
-.ntlu-rol00 .ntlu-rol12:not([src]),
-.ntlu-rol00 .ntlu-rol12[src=''],
-.ntlu-rol00 .ntlu-rol12[hidden] {
+/* Sin enlace o con hidden: no ocupa espacio. */
+.ntlu-rol00.ntlu-rol00 .ntlu-rol12:not([src]),
+.ntlu-rol00.ntlu-rol00 .ntlu-rol12[src=''],
+.ntlu-rol00.ntlu-rol00 .ntlu-rol12[hidden] {
   display: none;
 }
