@@ -1,126 +1,71 @@
-/* =========================================
-   FUENTES
-   Coloca el import al principio del CSS.
-   El foro ya carga Font Awesome y Game Icons.
-   ========================================= */
-
 @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,500&family=Poppins:wght@400;500;600&display=swap');
 
-
-/* =========================================
-   00 · VARIABLES Y CONTENEDOR
-   OSCURO PERMANENTE
-   ========================================= */
-
 .ntlu-rol00.ntlu-rol00 {
-
-  /* ÚNICO COLOR HEREDADO DEL FORO: grupo del personaje.
-     El último color es un respaldo fuera del foro. */
   --ntlu-color-grupo: var(--group, var(--c1, #986f85));
-
-  /* FONDO GENERAL: carbón fijo */
   --ntlu-fondo: #19191d;
-
-  /* HALOS DEL GRUPO
-     Porcentajes bajos para mantener la base oscura.
-     Puedes aumentarlos si quieres más color. */
   --ntlu-halo-malva: color-mix(
     in srgb, var(--ntlu-color-grupo) 16%, transparent
   );
   --ntlu-halo-verde: color-mix(
     in srgb, var(--ntlu-color-grupo) 9%, transparent
   );
-
-  /* BORDE EXTERIOR Y SOMBRA */
   --ntlu-borde-malva: color-mix(
     in srgb, var(--ntlu-color-grupo) 45%, #96838e
   );
   --ntlu-borde-verde: #68767b;
   --ntlu-sombra-exterior: #00000055;
-
-  /* TÍTULO: tono claro con un matiz del grupo */
   --ntlu-titulo: color-mix(
     in srgb, var(--ntlu-color-grupo) 25%, #e6cbd8
   );
   --ntlu-brillo-titulo: color-mix(
     in srgb, var(--ntlu-color-grupo) 25%, transparent
   );
-
-  /* ICONO Y LÍNEA DEL ENCABEZADO */
   --ntlu-icono: color-mix(
     in srgb, var(--ntlu-color-grupo) 45%, #a8bdbd
   );
   --ntlu-linea-header: color-mix(
     in srgb, var(--ntlu-color-grupo) 35%, #8f7d87
   );
-
-  /* DATOS */
   --ntlu-etiquetas: color-mix(
     in srgb, var(--ntlu-color-grupo) 20%, #c9d7dd
   );
   --ntlu-texto-datos: #e5e1e7;
   --ntlu-linea-datos: #897b88;
-
-  /* POST TRANSLÚCIDO
-     0.035 equivale a 3.5% de opacidad del velo blanco.
-     El fondo de la tablilla se ve a través del resto.
-
-     0.02 = más integrado con el fondo.
-     0.06 = panel más claro y visible. */
   --ntlu-opacidad-post: 0.035;
   --ntlu-fondo-post: rgb(
     255 255 255 / var(--ntlu-opacidad-post)
   );
-
-  /* Reflejo muy suave sobre el panel */
   --ntlu-reflejo-post: #ffffff04;
-
-  /* BORDE Y TEXTO DEL POST */
   --ntlu-borde-post: #d3bac233;
   --ntlu-texto-post: #eee9ed;
   --ntlu-sombra-texto: #00000099;
-
-  /* NEGRITAS: acento aclarado para que sea legible */
   --ntlu-texto-enfasis: color-mix(
     in srgb, var(--ntlu-color-grupo) 30%, #ead6e1
   );
-
-  /* PIE: base oscura independiente */
   --ntlu-fondo-pie: #151e22;
-
-  /* Degradado del grupo sobre la base del pie */
   --ntlu-acento-pie: color-mix(
     in srgb, var(--ntlu-color-grupo) 24%, transparent
   );
   --ntlu-acento-pie-suave: color-mix(
     in srgb, var(--ntlu-color-grupo) 4%, transparent
   );
-
-  /* Profundidad y línea superior del pie */
   --ntlu-sombra-pie: #00000026;
   --ntlu-linea-pie: color-mix(
     in srgb, var(--ntlu-color-grupo) 30%, #6c8186
   );
   --ntlu-nombre: #eee9ed;
-
-  /* FOTO: aro claro y separación oscura */
   --ntlu-aro-foto: color-mix(
     in srgb, var(--ntlu-color-grupo) 40%, #dfc7d2
   );
   --ntlu-separacion-foto: #11161b;
   --ntlu-brillo-foto: #ead6e126;
   --ntlu-sombra-foto: #00000055;
-
-  /* FILTRO NOSTÁLGICO EN COLOR
-     Calidez suave, saturación moderada y contraste atenuado.
-     Sustituye todo el valor por none para quitarlo. */
   --ntlu-filtro-foto:
     sepia(.24)
     saturate(.82)
     contrast(.92)
     brightness(1.06);
 
-  /* MEDIDAS Y TIPOGRAFÍA */
   --ntlu-ancho: 475px;
   --ntlu-tamano-titulo: 20px;
   --ntlu-tamano-rol: 14px;
@@ -181,12 +126,6 @@
 .ntlu-rol00.ntlu-rol00 *::after {
   box-sizing: border-box;
 }
-
-
-/* SALTOS DEL EDITOR
-   Evita espacios adicionales entre las secciones
-   y debajo del pie. Conserva los saltos del rol. */
-
 .ntlu-rol00.ntlu-rol00 > br,
 .ntlu-rol00.ntlu-rol00 .ntlu-rol01 > br,
 .ntlu-rol00.ntlu-rol00 .ntlu-rol04 > br,
@@ -196,11 +135,6 @@
   display: none;
 }
 
-
-/* =========================================
-   01 · ENCABEZADO
-   ========================================= */
-
 .ntlu-rol00.ntlu-rol00 .ntlu-rol01 {
   position: relative;
   margin: 0 20px;
@@ -209,12 +143,6 @@
   border-bottom: 1px solid var(--ntlu-linea-header);
   text-align: center;
 }
-
-
-/* =========================================
-   02 · ICONO EDITABLE DESDE EL HTML
-   ========================================= */
-
 .ntlu-rol00.ntlu-rol00 .ntlu-rol02 {
   position: absolute;
   top: 18px;
@@ -232,16 +160,11 @@
   line-height: 1;
   pointer-events: none;
 }
-
-/* Conserva el color y tamaño del icono. */
 .ntlu-rol00.ntlu-rol00 .ntlu-rol02 > i {
   color: inherit;
   font-size: inherit;
   line-height: inherit;
 }
-
-/* Estrellas decorativas.
-   Elimina estas dos reglas si no las quieres. */
 .ntlu-rol00.ntlu-rol00 .ntlu-rol02::before,
 .ntlu-rol00.ntlu-rol00 .ntlu-rol02::after {
   content: '✦';
@@ -256,12 +179,6 @@
   right: 5px;
   font-size: 12px;
 }
-
-
-/* =========================================
-   03 · TÍTULO
-   Los títulos largos ocupan más líneas.
-   ========================================= */
 
 .ntlu-rol00.ntlu-rol00 .ntlu-rol03 {
   position: relative;
@@ -283,20 +200,12 @@
     0 0 12px var(--ntlu-brillo-titulo);
 }
 
-
-/* =========================================
-   04 · FILA DE DATOS
-   ========================================= */
-
 .ntlu-rol00.ntlu-rol00 .ntlu-rol04 {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   margin: 0;
   padding: 18px 24px;
 }
-
-
-/* 05 · COLUMNAS DE DATOS */
 
 .ntlu-rol00.ntlu-rol00 .ntlu-rol05 {
   min-width: 0;
@@ -307,9 +216,6 @@
   padding-left: 14px;
   border-left: 1px solid var(--ntlu-linea-datos);
 }
-
-
-/* 06 · ETIQUETAS */
 
 .ntlu-rol00.ntlu-rol00 .ntlu-rol06 {
   display: block;
@@ -322,9 +228,6 @@
   text-transform: uppercase;
 }
 
-
-/* 07 · VALORES DE LUGAR Y FECHA */
-
 .ntlu-rol00.ntlu-rol00 .ntlu-rol07 {
   margin: 0;
   color: var(--ntlu-texto-datos) !important;
@@ -332,25 +235,12 @@
   line-height: 1.7;
   text-shadow: 0 1px 2px var(--ntlu-sombra-texto);
 }
-
-
-/* =========================================
-   08 · POST TRANSLÚCIDO SIN <p>
-
-   Escribe directamente dentro del div.
-   Separa los párrafos con una línea vacía.
-   La transparencia afecta al fondo, no al texto.
-   ========================================= */
-
 .ntlu-rol00.ntlu-rol00 .ntlu-rol08 {
   margin: 0 12px 18px;
   padding: 22px 20px;
 
   border: 1px solid var(--ntlu-borde-post);
   border-radius: 10px;
-
-  /* Ambas capas son transparentes.
-     No hay una base opaca tapando la tablilla. */
   background:
     linear-gradient(
       135deg,
@@ -367,20 +257,11 @@
   text-shadow: 0 1px 2px var(--ntlu-sombra-texto);
 }
 
-/* NEGRITAS: acento del grupo aclarado */
 .ntlu-rol00.ntlu-rol00 .ntlu-rol08 b,
 .ntlu-rol00.ntlu-rol00 .ntlu-rol08 strong {
   color: var(--ntlu-texto-enfasis) !important;
   font-weight: 600;
 }
-
-
-/* =========================================
-   09 · PIE DE PÁGINA CON DEGRADADO
-
-   Aparece con nombre, foto o ambos.
-   Sin ninguno, desaparece completamente.
-   ========================================= */
 
 .ntlu-rol00.ntlu-rol00 .ntlu-rol09 {
   display: none;
@@ -390,8 +271,6 @@
   margin: 0;
   padding: 20px 24px;
   border-top: 1px solid var(--ntlu-linea-pie);
-
-  /* Sombra vertical + matiz del grupo + base oscura */
   background:
     linear-gradient(
       to bottom,
@@ -405,20 +284,10 @@
     ),
     var(--ntlu-fondo-pie) !important;
 }
-
-/* Activa el pie cuando tiene contenido. */
 .ntlu-rol00.ntlu-rol00 .ntlu-rol09:has(.ntlu-rol11:not(:empty)),
 .ntlu-rol00.ntlu-rol00 .ntlu-rol09:has(.ntlu-rol12[src]:not([src='']):not([hidden])) {
   display: flex;
 }
-
-
-/* =========================================
-   10 · BLOQUE DEL NOMBRE
-
-   Sin nombre, también desaparece
-   la etiqueta "En compañía de".
-   ========================================= */
 
 .ntlu-rol00.ntlu-rol00 .ntlu-rol10 {
   display: none;
@@ -429,14 +298,6 @@
 .ntlu-rol00.ntlu-rol00 .ntlu-rol10:has(.ntlu-rol11:not(:empty)) {
   display: block;
 }
-
-
-/* =========================================
-   11 · NOMBRE DEL PERSONAJE
-
-   Para quitarlo, deja el div vacío,
-   sin espacios, saltos ni etiquetas dentro.
-   ========================================= */
 
 .ntlu-rol00.ntlu-rol00 .ntlu-rol11 {
   display: block;
@@ -450,14 +311,6 @@
   text-shadow: 0 1px 2px var(--ntlu-sombra-texto);
 }
 
-
-/* =========================================
-   12 · FOTO CIRCULAR CON FILTRO NOSTÁLGICO
-
-   90 × 90px, incluidos el borde y la separación.
-   El aro claro contrasta con el fondo del pie.
-   ========================================= */
-
 .ntlu-rol00.ntlu-rol00 .ntlu-rol12 {
   display: block;
   flex: 0 0 90px;
@@ -470,14 +323,10 @@
 
   margin: 0;
   margin-left: auto;
-
-  /* Separación entre la fotografía y su aro */
   padding: 3px;
   border: 2px solid var(--ntlu-aro-foto);
   border-radius: 50%;
   background: var(--ntlu-separacion-foto);
-
-  /* Separación exterior, brillo discreto y profundidad */
   box-shadow:
     0 0 0 2px var(--ntlu-separacion-foto),
     0 0 0 3px var(--ntlu-brillo-foto),
@@ -488,7 +337,6 @@
   object-position: center;
 }
 
-/* Sin enlace o con hidden: no ocupa espacio. */
 .ntlu-rol00.ntlu-rol00 .ntlu-rol12:not([src]),
 .ntlu-rol00.ntlu-rol00 .ntlu-rol12[src=''],
 .ntlu-rol00.ntlu-rol00 .ntlu-rol12[hidden] {
