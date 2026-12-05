@@ -1,62 +1,182 @@
+/* =========================================
+   FUENTES
+   Coloca este import al principio del CSS.
+   El foro ya carga Font Awesome y Game Icons.
+   ========================================= */
+
 @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,500&family=Poppins:wght@400;500;600&display=swap');
 
+
+/* =========================================
+   00 · VARIABLES Y CONTENEDOR
+   Todos los colores proceden del foro.
+   ========================================= */
+
 .ntlu-rol00 {
-  --fondo: var(--dbckg1);                
-  --halo-malva: var(--group);          
-  --halo-verde: var(--group-75);           
-  --borde-malva: var(--group);            
-  --borde-verde: var(--group-75);            
-  --sombra-exterior: #00000055;      
-  --titulo: var(--title);            
-  --brillo-titulo: var(--group);        
-  --icono: var(--group);                 
-  --linea-header: var(--group);           
-  --etiquetas: linear-gradient(to right, var(--group), var(--group-75));             
-  --texto-datos: #e5e1e7;            
-  --linea-datos: var(--group);         
-  --fondo-post: var(--border1-c);         
-  --borde-post: var(--border1-c);    
-  --texto-post: #eee9ed;           
-  --sombra-texto: #00000099;       
-  --fondo-pie: linear-gradient(to right, var(--group), var(--group-75));            
-  --linea-pie: var(--group-75);          
-  --nombre: #eee9ed;                
-  --aro-foto: linear-gradient(to right, var(--group), var(--group-75));             
 
+  /* COLOR DEL GRUPO
+     Primero usa --group; si no existe, usa --c1.
+     --accent1 es el respaldo fuera de un post de personaje. */
+  --color-grupo: var(--group, var(--c1, var(--accent1)));
 
-  --ancho: 475px;                
+  /* FONDO GENERAL */
+  --fondo: var(--dbckg1);
+
+  /* Matices del grupo sobre el fondo.
+     Sube los porcentajes para intensificar el color. */
+  --halo-malva: color-mix(
+    in srgb, var(--color-grupo) 9%, transparent
+  );
+  --halo-verde: color-mix(
+    in srgb, var(--color-grupo) 6%, transparent
+  );
+
+  /* BORDE EXTERIOR */
+  --borde-malva: color-mix(
+    in srgb, var(--color-grupo) 45%, var(--border1-c)
+  );
+  --borde-verde: color-mix(
+    in srgb, var(--color-grupo) 25%, var(--border1-c)
+  );
+  --sombra-exterior: var(--trans-o);
+
+  /* TÍTULO: acento del grupo mezclado con el texto del tema */
+  --titulo: color-mix(
+    in srgb, var(--color-grupo) 20%, var(--title)
+  );
+  --brillo-titulo: color-mix(
+    in srgb, var(--color-grupo) 20%, transparent
+  );
+
+  /* ICONO Y LÍNEA DEL HEADER */
+  --icono: color-mix(
+    in srgb, var(--color-grupo) 65%, var(--subtitle)
+  );
+  --linea-header: color-mix(
+    in srgb, var(--color-grupo) 40%, var(--border1-c)
+  );
+
+  /* DATOS: etiquetas coloreadas y valores legibles */
+  --etiquetas: color-mix(
+    in srgb, var(--color-grupo) 30%, var(--title)
+  );
+  --texto-datos: var(--subtitle);
+  --linea-datos: var(--linea-header);
+
+  /* FONDO DEL POST
+     --trans-c ya es translúcido y cambia con el tema.
+     Este porcentaje regula la intensidad de ese velo:
+     0% = invisible; 100% = intensidad original del foro. */
+  --fondo-post: var(--trans-c);
+  --opacidad-post: 70%;
+
+  /* BORDE Y TEXTO DEL POST */
+  --borde-post: color-mix(
+    in srgb, var(--subtitle) 20%, transparent
+  );
+  --texto-post: var(--subtitle);
+  --sombra-texto: var(--trans-o);
+
+  /* NEGRITAS: acento del grupo con mayor contraste */
+  --texto-enfasis: color-mix(
+    in srgb, var(--color-grupo) 25%, var(--title)
+  );
+
+  /* PIE: fondo del tema teñido suavemente por el grupo */
+  --fondo-pie: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--color-grupo) 12%, var(--dbckg2)),
+    color-mix(in srgb, var(--color-grupo) 6%, var(--dbckg2))
+  );
+  --linea-pie: var(--linea-header);
+  --nombre: var(--title);
+
+  /* ARO DE LA FOTO */
+  --aro-foto: linear-gradient(
+    120deg, var(--color-grupo), var(--icono)
+  );
+
+  /* MEDIDAS */
+  --ancho: 475px;
   --tamano-titulo: 20px;
-  --tamano-rol: 14px;              
+  --tamano-rol: 14px;
   --tamano-datos: 12px;
   --interlineado: 1.85;
   --radio: 20px;
 
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+
   width: 100%;
   max-width: min(var(--ancho), 475px);
   min-width: 0;
   margin: 24px auto;
+  padding: 0;
   overflow: hidden;
+
   border: 1px solid transparent;
   border-radius: var(--radio);
+
   background:
-    linear-gradient(125deg, var(--halo-malva), transparent 40%, var(--halo-verde)) padding-box,
-    linear-gradient(var(--fondo), var(--fondo)) padding-box,
-    linear-gradient(120deg, var(--borde-malva), var(--borde-verde)) border-box;
+    linear-gradient(
+      125deg,
+      var(--halo-malva),
+      transparent 40%,
+      var(--halo-verde)
+    ) padding-box,
+    linear-gradient(
+      var(--fondo),
+      var(--fondo)
+    ) padding-box,
+    linear-gradient(
+      120deg,
+      var(--borde-malva),
+      var(--borde-verde)
+    ) border-box;
+
   box-shadow: 0 12px 35px var(--sombra-exterior);
+
   color: var(--texto-post);
   font-family: 'Poppins', sans-serif;
   font-size: 14px;
   font-weight: 400;
   line-height: 1.6;
+
   text-align: left;
+  text-align-last: auto;
+  white-space: normal;
+  hyphens: none;
   overflow-wrap: anywhere;
   isolation: isolate;
 }
 
 .ntlu-rol00 *,
 .ntlu-rol00 *::before,
-.ntlu-rol00 *::after { box-sizing: border-box; }
+.ntlu-rol00 *::after {
+  box-sizing: border-box;
+}
+
+
+/* SALTOS DEL EDITOR
+   Evita espacios adicionales entre las secciones
+   y debajo del pie de página.
+   No elimina los saltos del texto del rol. */
+
+.ntlu-rol00 > br,
+.ntlu-rol00 .ntlu-rol01 > br,
+.ntlu-rol00 .ntlu-rol04 > br,
+.ntlu-rol00 .ntlu-rol05 > br,
+.ntlu-rol00 .ntlu-rol09 > br,
+.ntlu-rol00 .ntlu-rol10 > br {
+  display: none;
+}
+
+
+/* =========================================
+   01 · ENCABEZADO
+   ========================================= */
+
 .ntlu-rol00 .ntlu-rol01 {
   position: relative;
   margin: 0 20px;
@@ -65,15 +185,22 @@
   text-align: center;
 }
 
+
+/* =========================================
+   02 · ICONO EDITABLE DESDE EL HTML
+   ========================================= */
+
 .ntlu-rol00 .ntlu-rol02 {
   position: absolute;
   top: 18px;
   left: 50%;
   transform: translateX(-50%);
+
   display: grid;
   place-items: center;
   width: 76px;
   height: 64px;
+
   color: var(--icono);
   opacity: .62;
   font-size: 58px;
@@ -81,6 +208,15 @@
   pointer-events: none;
 }
 
+/* Conserva el color y tamaño del contenedor del icono. */
+.ntlu-rol00 .ntlu-rol02 > i {
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* Estrellas decorativas.
+   Elimina estas dos reglas si no las quieres. */
 .ntlu-rol00 .ntlu-rol02::before,
 .ntlu-rol00 .ntlu-rol02::after {
   content: '✦';
@@ -89,27 +225,43 @@
   top: 8px;
   font: 23px/1 Georgia, serif;
 }
+
 .ntlu-rol00 .ntlu-rol02::after {
   top: 40px;
   right: 5px;
   font-size: 12px;
 }
 
+
+/* =========================================
+   03 · TÍTULO
+   Los títulos largos ocupan más líneas.
+   ========================================= */
+
 .ntlu-rol00 .ntlu-rol03 {
   position: relative;
   margin: 0;
   color: var(--titulo);
+
   font-family: 'Lora', Georgia, serif;
   font-size: clamp(18px, var(--tamano-titulo), 20px);
   font-style: italic;
   font-weight: 500;
   line-height: 1.5;
+
   text-transform: none;
   letter-spacing: 0;
   text-wrap: balance;
-  text-shadow: 0 2px 2px var(--sombra-texto), 0 0 12px var(--brillo-titulo);
+
+  text-shadow:
+    0 2px 2px var(--sombra-texto),
+    0 0 12px var(--brillo-titulo);
 }
 
+
+/* =========================================
+   04 · FILA DE DATOS
+   ========================================= */
 
 .ntlu-rol00 .ntlu-rol04 {
   display: grid;
@@ -117,21 +269,37 @@
   margin: 0;
   padding: 18px 24px;
 }
-.ntlu-rol00 .ntlu-rol05 { min-width: 0; }
+
+
+/* 05 · COLUMNAS DE DATOS */
+
+.ntlu-rol00 .ntlu-rol05 {
+  min-width: 0;
+}
+
 .ntlu-rol00 .ntlu-rol05 + .ntlu-rol05 {
   margin-left: 14px;
   padding-left: 14px;
   border-left: 1px solid var(--linea-datos);
 }
+
+
+/* 06 · ETIQUETAS: LUGAR, FECHA Y EN COMPAÑÍA DE */
+
 .ntlu-rol00 .ntlu-rol06 {
   display: block;
   margin: 0 0 4px;
+
   color: var(--etiquetas);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 1.8px;
   text-transform: uppercase;
 }
+
+
+/* 07 · VALORES DE LOS DATOS */
+
 .ntlu-rol00 .ntlu-rol07 {
   margin: 0;
   color: var(--texto-datos);
@@ -140,69 +308,139 @@
   text-shadow: 0 1px 2px var(--sombra-texto);
 }
 
+
+/* =========================================
+   08 · POST SIN <p>
+
+   Escribe directamente dentro del div.
+   Separa los párrafos con una línea vacía.
+   Solo el fondo tiene transparencia.
+   ========================================= */
+
 .ntlu-rol00 .ntlu-rol08 {
   margin: 0 12px 18px;
   padding: 22px 20px;
+
   border: 1px solid var(--borde-post);
   border-radius: 10px;
-  background: var(--fondo-post);
+
+  background: color-mix(
+    in srgb,
+    var(--fondo-post) var(--opacidad-post),
+    transparent
+  );
+
   color: var(--texto-post);
-  white-space: pre-line;            
+  white-space: pre-line;
   font-size: max(14px, var(--tamano-rol));
   line-height: var(--interlineado);
   text-shadow: 0 1px 2px var(--sombra-texto);
 }
 
+/* NEGRITAS: color del grupo mezclado con el texto del tema. */
+.ntlu-rol00 .ntlu-rol08 b,
+.ntlu-rol00 .ntlu-rol08 strong {
+  color: var(--texto-enfasis);
+  font-weight: 600;
+}
+
+
+/* =========================================
+   09 · PIE DE PÁGINA CONDICIONAL
+
+   Aparece con nombre, foto o ambos.
+   Sin ninguno, desaparece completamente.
+   ========================================= */
+
 .ntlu-rol00 .ntlu-rol09 {
   display: none;
   align-items: center;
   gap: 18px;
+
+  margin: 0;
   padding: 20px 24px;
+
   border-top: 1px solid var(--linea-pie);
   background: var(--fondo-pie);
 }
- 
+
+/* Activa el pie cuando tiene contenido. */
 .ntlu-rol00 .ntlu-rol09:has(.ntlu-rol11:not(:empty)),
 .ntlu-rol00 .ntlu-rol09:has(.ntlu-rol12[src]:not([src='']):not([hidden])) {
   display: flex;
 }
+
+
+/* =========================================
+   10 · BLOQUE DEL NOMBRE
+
+   Sin nombre, también desaparece
+   la etiqueta "En compañía de".
+   ========================================= */
 
 .ntlu-rol00 .ntlu-rol10 {
   display: none;
   flex: 1;
   min-width: 0;
 }
+
 .ntlu-rol00 .ntlu-rol10:has(.ntlu-rol11:not(:empty)) {
   display: block;
 }
 
 
+/* =========================================
+   11 · NOMBRE DEL PERSONAJE
+
+   Para quitarlo, deja el div vacío:
+   sin espacios, saltos ni etiquetas dentro.
+   ========================================= */
+
 .ntlu-rol00 .ntlu-rol11 {
   display: block;
   margin: 0;
+
   color: var(--nombre);
   font-size: 16px;
   font-weight: 400;
   line-height: 1.6;
+
   text-shadow: 0 1px 2px var(--sombra-texto);
 }
+
+
+/* =========================================
+   12 · FOTO CIRCULAR OPCIONAL
+
+   90 × 90px, incluidos los bordes.
+   A la derecha incluso cuando no hay nombre.
+   ========================================= */
 
 .ntlu-rol00 .ntlu-rol12 {
   display: block;
   flex: 0 0 90px;
   align-self: flex-end;
+
   width: 90px;
   min-width: 90px;
   max-width: 90px;
   height: 90px;
+
   margin: 0;
-  margin-left: auto;                 
-  border: 2px solid var(--aro-foto);
+  margin-left: auto;
+
+  /* El degradado se muestra a través del borde transparente. */
+  border: 2px solid transparent;
+  background: var(--aro-foto) border-box;
   border-radius: 50%;
+
   object-fit: cover;
   object-position: center;
 }
 
+/* Sin enlace o con hidden: desaparece sin ocupar espacio. */
 .ntlu-rol00 .ntlu-rol12:not([src]),
 .ntlu-rol00 .ntlu-rol12[src=''],
-.ntlu-rol00 .ntlu-rol12[hidden] { display: none; }
+.ntlu-rol00 .ntlu-rol12[hidden] {
+  display: none;
+}
