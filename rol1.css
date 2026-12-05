@@ -15,7 +15,7 @@
   --ntlu-borde-verde: #68767b;
   --ntlu-sombra-exterior: #00000055;
   --ntlu-titulo: color-mix(
-    in srgb, var(--ntlu-color-grupo) 25%, #e6cbd8
+    in srgb, var(--title) 25%, #e6cbd8
   );
   --ntlu-brillo-titulo: color-mix(
     in srgb, var(--ntlu-color-grupo) 25%, transparent
