@@ -1,95 +1,109 @@
 .Taay00 {
   --taay-vino: #7B2441;
-  --taay-rosa: #e7a9b7;
-  display: block;
+  --taay-rosa: #edb7c6;
   position: relative;
   isolation: isolate;
-  box-sizing: border-box;
-  width: 240px;
+  width: 248px;
   max-width: 100%;
-  height: 202px;
+  height: 239px;
   margin: 0 auto;
   padding: 0;
   overflow: hidden;
 }
 
 .Taay00 .Taay01 {
-  --taay-corazon: path("M112 190 C100 181 4 120 4 66 C4 33 25 9 57 9 C81 9 101 23 112 42 C123 23 143 9 167 9 C199 9 220 33 220 66 C220 120 124 181 112 190 Z");
+  --taay-corazon: path("M120 231 C109 221 4 147 4 74 C4 35 26 9 60 9 C87 9 109 26 120 47 C132 26 153 9 180 9 C214 9 236 35 236 74 C236 147 131 221 120 231 Z");
   position: absolute;
-  top: 3px;
+  top: 0;
   left: 50%;
-  width: 224px;
-  height: 196px;
+  width: 240px;
+  height: 238px;
   transform: translateX(-50%);
   clip-path: var(--taay-corazon);
   background: var(--taay-vino);
 }
- 
+
 .Taay00 .Taay01::before,
-.Taay00 .Taay01::after,
-.Taay00 img.Taay02 {
+.Taay00 .Taay04 {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
   clip-path: var(--taay-corazon);
 }
 
-.Taay00 .Taay01::before,
-.Taay00 .Taay01::after {
-  content: "";
-  pointer-events: none;
-}
-
 .Taay00 .Taay01::before {
+  content: "";
   transform: scale(.98);
-  background: linear-gradient(125deg, var(--taay-rosa), #fff0e3 42%, var(--taay-rosa) 80%);
+  background: linear-gradient(128deg, var(--taay-rosa), #fff1de 46%, #df9bae 83%);
+}
+ 
+.Taay00 .Taay04 {
+  transform: scale(.955);
+  background: linear-gradient(150deg, #65223c 50%, var(--taay-vino) 74%, #592038);
 }
 
 .Taay00 img.Taay02 {
-  display: block;
+  position: absolute;
+  inset: 0 0 auto;
   box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 154px;
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 0;
+  border-bottom: 1px solid var(--taay-rosa);
+  border-radius: 0 0 50% 50% / 0 0 14px 14px;
   object-fit: cover;
-  object-position: center 35%;
-  transform: scale(.953);
-}
-
- 
-.Taay00 .Taay01::after {
-  transform: scale(.953);
-  background: linear-gradient(to bottom, transparent 46%, rgba(55, 17, 33, .70) 62%, rgba(55, 17, 33, .78) 80%, rgba(80, 26, 47, .45));
+  object-position: center 42%;
 }
 
 .Taay00 .Taay03 {
   position: absolute;
-  z-index: 2;
-  top: 111px;
-  left: 50%;
-  width: max-content;
-  transform: translateX(-50%);
-  margin: 0;
+  inset: 157px 0 auto;
   padding: 0;
-  color: #fff8f1;
+  margin: 0;
   text-align: center;
   text-transform: none;
+  text-shadow: none;
   white-space: nowrap;
-  text-shadow: 0 1px 2px #321322;
 }
 
 .Taay00 .Taay03 > span,
-.Taay00 .Taay03 > em {
+.Taay00 .Taay03 > em,
+.Taay00 .Taay05 > span {
   display: block;
   margin: 0;
   padding: 0;
-  color: #fff8f1;
-  font: 500 10px/12px Arial, sans-serif;
+  color: #fff5eb;
+  font: 500 10.5px/12.5px Arial, sans-serif;
   letter-spacing: .12px;
   text-transform: none;
 }
 
+.Taay00 .Taay05 > span {
+  display: inline-block;
+}
+.Taay00 .Taay05 > span:first-child {
+  transform: translateY(-1px) rotate(4deg);
+}
+.Taay00 .Taay05 > span:last-child {
+  transform: translateY(-1px) rotate(-4deg);
+}
+
 .Taay00 .Taay03 > em {
-  color: #ffe1e8;
+  color: #ffe4e9;
+  font: italic 16px/18px Georgia, serif;
+  letter-spacing: -.25px;
+}
+
+ 
+.Taay00 .Taay03::after {
+  content: "";
+  display: block;
+  width: 3px;
+  height: 3px;
+  margin: 4px auto 0;
+  border-radius: 50%;
+  background: #efc3b7;
+  box-shadow: -5px -1px 0 -.5px var(--taay-rosa), 5px -1px 0 -.5px var(--taay-rosa);
+}
