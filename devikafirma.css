@@ -98,3 +98,12 @@
   font: italic 27px/1.05 Georgia, "Times New Roman", serif;
   letter-spacing: -.6px;
 }
+
+#cp-main .Devika00,
+#cp-main .Devika00 .Devika01 {
+  background: var(--oro) !important;
+}
+
+#cp-main .Devika00 .Devika02 {
+  background: var(--verde) !important;
+}
