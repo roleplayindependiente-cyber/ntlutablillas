@@ -1,4 +1,4 @@
-.Taay00 {
+ .Taay00 {
   --vino: #7B2441;
   --rosa: #e7a9b7;
   --crema: #fff0e3;
@@ -60,6 +60,7 @@
   background: linear-gradient(135deg, rgb(255 219 194 / 22%), transparent 46%);
   pointer-events: none;
 }
+
  
 .Taay00::before,
 .Taay00::after {
