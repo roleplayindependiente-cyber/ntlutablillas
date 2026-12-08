@@ -1,0 +1,90 @@
+.Aster00 {
+  --aster-vino: #7B2441;
+  --aster-negro: #100e11;
+  --aster-sangre: #a30e20;
+  --aster-corte: polygon(0 0, 87% 0, 100% 13%, 100% 100%, 8% 100%, 0 92%);
+  isolation: isolate;
+  position: relative;
+  box-sizing: border-box;
+  width: 218px;
+  max-width: 100%;
+  aspect-ratio: 218 / 222;
+  margin: 0 auto;
+  padding: 0;
+}
+ 
+.Aster00::before,
+.Aster00 .Aster01 {
+  position: absolute;
+  clip-path: var(--aster-corte);
+}
+.Aster00::before {
+  content: "";
+  inset: 5px 0 0 5px;
+  background: linear-gradient(135deg, var(--aster-vino) 68%, var(--aster-sangre));
+}
+.Aster00 .Aster01 {
+  inset: 0 4px 4px 0;
+  overflow: hidden;
+  background: var(--aster-negro);
+}
+
+.Aster00 .Aster01 > img.Aster02 {
+  position: absolute;
+  inset: 3px;
+  display: block;
+  box-sizing: border-box;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  clip-path: var(--aster-corte);
+  object-fit: cover;
+  object-position: center 6%;
+}
+
+ 
+.Aster00 .Aster01::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  clip-path: polygon(0 68%, 81% 100%, 0 100%);
+  background: linear-gradient(24deg, var(--aster-negro) 45%, var(--aster-vino));
+}
+.Aster00 .Aster01::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 3px;
+  top: 16px;
+  width: 21px;
+  height: 41px;
+  background: var(--aster-sangre);
+  clip-path: polygon(0 63%, 100% 0, 0 79%, 0 89%, 65% 48%, 0 100%);
+  pointer-events: none;
+}
+
+.Aster00 .Aster03 {
+  position: absolute;
+  z-index: 2;
+  bottom: 12px;
+  left: 17px;
+  margin: 0;
+  padding: 0;
+  color: #d9c6ca;
+  font: 400 10px/1 "Courier New", monospace;
+  text-transform: none;
+  letter-spacing: 1.1px;
+  text-shadow: none;
+  white-space: nowrap;
+}
+.Aster00 .Aster03 > i {
+  color: #f0d7df;
+  font: italic 16px/1 Georgia, serif;
+  letter-spacing: -.5px;
+}
