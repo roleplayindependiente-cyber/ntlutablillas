@@ -39,7 +39,7 @@
  
 .Taay00 .Taay04 {
   transform: scale(.955);
-  background: linear-gradient(150deg, #65223c 50%, var(--taay-vino) 74%, #592038);
+  background: var(--taay-vino);
 }
 
 .Taay00 img.Taay02 {
@@ -48,24 +48,33 @@
   box-sizing: border-box;
   display: block;
   width: 100%;
-  height: 154px;
+  height: 100%;
   margin: 0;
   padding: 0;
   border: 0;
-  border-bottom: 1px solid var(--taay-rosa);
-  border-radius: 0 0 50% 50% / 0 0 14px 14px;
+  border-radius: 0;
   object-fit: cover;
   object-position: center top;
 }
 
+.Taay00 .Taay04::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: path("M0 141 Q120 165 240 141 V238 H0 Z");
+  background: linear-gradient(to bottom, rgba(123, 36, 65, .52) 62%, rgba(91, 25, 49, .65) 88%);
+}
+
 .Taay00 .Taay03 {
+  z-index: 1;
   position: absolute;
   inset: 157px 0 auto;
   padding: 0;
   margin: 0;
   text-align: center;
   text-transform: none;
-  text-shadow: none;
+  text-shadow: 0 1px 2px #481528;
   white-space: nowrap;
 }
 
@@ -96,7 +105,6 @@
   font: italic 16px/18px Georgia, serif;
   letter-spacing: -.25px;
 }
-
  
 .Taay00 .Taay03::after {
   content: "";
