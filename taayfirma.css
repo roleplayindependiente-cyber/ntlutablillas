@@ -1,1 +1,111 @@
-@import url('https://fonts.googleapis.com/css2?family=Parisienne&family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');.taay-firma{margin:10px auto;width:180px;height:180px;background:#7B2441;padding:7px;box-sizing:border-box;font-family:'Poppins',sans-serif}.taay-marco{width:100%;height:100%;position:relative;overflow:hidden;border:1px solid #ead8de;background:#f8eef2}.taay-img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.05) saturate(.86) grayscale(.08)}.taay-frase{position:absolute;top:118px;right:12px;width:82px;padding:8px 7px;background:rgba(255,242,246,.88);color:#5b3342;font-size:7px;line-height:1.15;letter-spacing:.9px;text-transform:uppercase;text-align:center;border:1px solid rgba(123,36,65,.28);box-shadow:-5px 5px 0 rgba(123,36,65,.14);backdrop-filter:blur(1px)}.taay-frase i{font-family:'Parisienne',cursive;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:none;color:#b85b78}.taay-linea{position:absolute;background:rgba(255,232,239,.72)}.taay-linea-uno{width:46px;height:1px;top:38px;right:23px}.taay-linea-dos{width:1px;height:55px;bottom:17px;left:18px}.taay-deco{position:absolute;border:1px solid rgba(255,225,235,.65);pointer-events:none}.taay-deco-uno{width:38px;height:38px;right:-17px;bottom:-15px;transform:rotate(45deg)}.taay-deco-dos{width:28px;height:28px;left:-12px;top:18px;border-color:rgba(247,199,214,.5);transform:rotate(45deg)}.taay-punto{position:absolute;width:4px;height:4px;border-radius:50%;background:#f3c7d5;box-shadow:0 0 0 3px rgba(255,235,241,.28)}.taay-punto-uno{top:31px;right:73px}.taay-punto-dos{bottom:32px;left:30px}.taay-marco:before{content:"";position:absolute;inset:10px;border:1px solid rgba(255,238,244,.42);pointer-events:none}.taay-marco:after{content:"";position:absolute;inset:18px;border-top:1px solid rgba(255,221,232,.32);border-bottom:1px solid rgba(255,221,232,.22);pointer-events:none}
+.Taay00 {
+  --vino: #7B2441;
+  --rosa: #e7a9b7;
+  --crema: #fff0e3;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: 240px;
+  max-width: 100%;
+  height: 240px;
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+  color: var(--vino);
+  text-align: center;
+}
+ 
+.Taay00 .Taay01 {
+  --corazon: path("M 94 158 C 85 151 3 99 3 55 C 3 27 21 6 48 6 C 68 6 84 17 94 33 C 104 17 120 6 140 6 C 167 6 185 27 185 55 C 185 99 103 151 94 158 Z");
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: 188px;
+  height: 164px;
+  transform: translateX(-50%);
+  clip-path: var(--corazon);
+  background: var(--vino);
+}
+
+.Taay01::before,
+.Taay01::after,
+.Taay01 > img.Taay02 {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: var(--corazon);
+}
+
+.Taay01::before {
+  transform: scale(.976);
+  background: linear-gradient(130deg, var(--rosa), var(--crema) 42%, var(--rosa) 75%);
+}
+
+.Taay01 > img.Taay02 {
+  display: block;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: center 35%;
+  transform: scale(.938);
+}
+
+.Taay01::after {
+  transform: scale(.938);
+  background: linear-gradient(135deg, rgb(255 219 194 / 22%), transparent 46%);
+  pointer-events: none;
+}
+ 
+.Taay00::before,
+.Taay00::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.Taay00::before {
+  top: 24px;
+  left: calc(50% + 77px);
+  width: 15px;
+  height: 19px;
+  background: var(--rosa);
+  clip-path: polygon(50% 0, 62% 39%, 100% 50%, 62% 60%, 50% 100%, 39% 61%, 0 50%, 39% 40%);
+}
+
+.Taay00::after {
+  top: 65px;
+  left: calc(50% - 104px);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #bc8d7c;
+  box-shadow: 3px 8px 0 -0.5px var(--rosa), 8px 14px 0 -1px var(--vino);
+}
+
+.Taay00 .Taay03 {
+  position: absolute;
+  inset: 170px 0 auto;
+  color: var(--vino);
+  font: 500 11px/15px "Trebuchet MS", Arial, sans-serif;
+  letter-spacing: .65px;
+  text-transform: none;
+  text-shadow: none;
+}
+
+.Taay03 > span,
+.Taay03 > em {
+  display: block;
+  color: inherit;
+}
+
+.Taay03 > em {
+  margin-top: 1px;
+  font: italic 25px/29px Georgia, "Times New Roman", serif;
+  letter-spacing: -.7px;
+}
