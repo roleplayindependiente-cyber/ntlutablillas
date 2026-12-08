@@ -1,57 +1,48 @@
 .Devika00 {
   --verde: #2A623D;
-  --oro: #c4a66e;
-  --marfil: #faf4e6;
-  --escudo: polygon(
-    0 0, 100% 0, 100% 57%, 99% 64%, 96% 71%, 91% 78%,
-    84% 84%, 75% 90%, 64% 95%, 50% 100%, 36% 95%, 25% 90%,
-    16% 84%, 9% 78%, 4% 71%, 1% 64%, 0 57%
-  );
+  --oro: #b9a77e;
+  --marfil: #f4efe4;
   position: relative;
   isolation: isolate;
-  width: min(216px, 100%);
-  aspect-ratio: 216 / 242;
+  box-sizing: border-box;
+  width: 196px;
+  max-width: 100%;
+  aspect-ratio: 196 / 222;
   margin: 0 auto;
   padding: 0;
-  border: 0;
-  clip-path: var(--escudo);
-  background: var(--oro);
-}
-
-.Devika00::before,
-.Devika00 .Devika01,
-.Devika00 .Devika02 {
-  position: absolute;
-  clip-path: var(--escudo);
-}
-
-.Devika00::before {
-  content: "";
-  inset: 1px;
-  background: var(--verde);
+  overflow: hidden;
+  border: 1px solid var(--oro);
+  border-radius: 3px 3px 50% 50% / 3px 3px 26% 26%;
 }
 
 .Devika00 .Devika01 {
-  inset: 6px;
-  background: var(--oro);
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 2px solid var(--verde);
+  border-radius: inherit;
 }
 
 .Devika00 .Devika02 {
-  inset: 1px;
-  background: var(--verde);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
 }
 
 .Devika00 img.Devika03 {
   display: block;
   width: 100%;
   height: 100%;
+  max-width: none;
   margin: 0;
   padding: 0;
   border: 0;
   border-radius: 0;
   object-fit: cover;
   object-position: 50% 30%;
-  filter: saturate(.83) contrast(.97);
 }
 
 .Devika00 .Devika02::after {
@@ -59,45 +50,36 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, transparent 38%, rgba(10,28,17,.25) 56%, rgba(10,28,17,.84) 84%, var(--verde));
+  background: linear-gradient(to bottom, transparent 49%,
+    rgba(16, 31, 21, .24) 68%, rgba(16, 31, 21, .78) 100%);
 }
 
 .Devika00 .Devika04 {
   position: absolute;
   z-index: 1;
-  top: 60%;
+  bottom: 16%;
   inset-inline: 0;
-  text-align: center;
   color: var(--marfil);
+  text-align: center;
+  font: 400 14px/1.2 Georgia, serif;
   text-transform: none;
-  text-shadow: 0 1px 3px #102017;
+  text-shadow: 0 1px 3px rgba(8, 20, 12, .7);
+}
+
+.Devika00 .Devika04 span,
+.Devika00 .Devika04 em {
+  color: inherit;
+  text-transform: none;
 }
 
 .Devika00 .Devika04 span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  color: var(--marfil);
-  font: 600 10px/1.3 Georgia, serif;
-  letter-spacing: 1.6px;
-  text-transform: none;
-}
-
-.Devika00 .Devika04 span::before,
-.Devika00 .Devika04 span::after {
-  content: "";
-  width: 17px;
-  height: 1px;
-  background: var(--oro);
+  font: inherit;
 }
 
 .Devika00 .Devika04 em {
-  display: block;
-  color: var(--marfil);
-  font: italic 27px/1.05 Georgia, "Times New Roman", serif;
-  letter-spacing: -.6px;
+  font: italic 18px/1.2 Georgia, serif;
 }
+
 
 #cp-main .Devika00,
 #cp-main .Devika00 .Devika01 {
