@@ -38,3 +38,67 @@
 .rolachilles00 .rolachilles02 > div { min-width: 0; }
 .rolachilles00 .rolachilles03 {
   display: block;
+  margin: 0;
+  color: var(--ra-marfil);
+  font: italic 400 31px/1.05 Georgia, "Times New Roman", serif;
+  letter-spacing: -.025em;
+  text-transform: none;
+}
+.rolachilles00 .rolachilles04 {
+  display: block;
+  margin-top: 4px;
+  color: var(--ra-oro);
+  font: 600 10px/1.5 var(--ra-fuente);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.rolachilles00 .rolachilles05 {
+  --ra-icono: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48IS0tISBGb250IEF3ZXNvbWUgRnJlZSA2LjcuMiBieSBAZm9udGF3ZXNvbWUgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbSBMaWNlbnNlIC0gaHR0cHM6Ly9mb250YXdlc29tZS5jb20vbGljZW5zZS9mcmVlIChJY29uczogQ0MgQlkgNC4wLCBGb250czogU0lMIE9GTCAxLjEsIENvZGU6IE1JVCBMaWNlbnNlKSBDb3B5cmlnaHQgMjAyNCBGb250aWNvbnMsIEluYy4gLS0+PHBhdGggZD0iTTI0MC4xIDQuMmM5LjgtNS42IDIxLjktNS42IDMxLjggMGwxNzEuOCA5OC4xTDQ0OCAxMDRsMCAuOSA0Ny45IDI3LjRjMTIuNiA3LjIgMTguOCAyMiAxNS4xIDM2cy0xNi40IDIzLjgtMzAuOSAyMy44TDMyIDE5MmMtMTQuNSAwLTI3LjItOS44LTMwLjktMjMuOHMyLjUtMjguOCAxNS4xLTM2TDY0IDEwNC45bDAtLjkgNC40LTEuNkwyNDAuMSA0LjJ6TTY0IDIyNGw2NCAwIDAgMTkyIDQwIDAgMC0xOTIgNjQgMCAwIDE5MiA0OCAwIDAtMTkyIDY0IDAgMCAxOTIgNDAgMCAwLTE5MiA2NCAwIDAgMTk2LjNjLjYgLjMgMS4yIC43IDEuOCAxLjFsNDggMzJjMTEuNyA3LjggMTcgMjIuNCAxMi45IDM1LjlTNDk0LjEgNTEyIDQ4MCA1MTJMMzIgNTEyYy0xNC4xIDAtMjYuNS05LjItMzAuNi0yMi43czEuMS0yOC4xIDEyLjktMzUuOWw0OC0zMmMuNi0uNCAxLjItLjcgMS44LTEuMUw2NCAyMjR6Ii8+PC9zdmc+");
+  display: block;
+  flex: 0 0 28px;
+  height: 28px;
+  filter: drop-shadow(0 0 6px rgba(197,171,118,.18));
+  transition: filter .55s ease;
+}
+.rolachilles00 .rolachilles05::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  -webkit-mask: var(--ra-icono) center / contain no-repeat;
+  mask: var(--ra-icono) center / contain no-repeat;
+  background: linear-gradient(115deg,#ae8d52,var(--ra-oro) 34%,#ffecc1 49%,var(--ra-oro) 62%,#b69960) 100% 50% / 300% 100%;
+  animation: rolachillesBrillo 6s ease-in-out infinite;
+}
+.rolachilles00:hover .rolachilles05 {
+  filter: drop-shadow(0 0 7px rgba(226,192,123,.48));
+}
+@keyframes rolachillesBrillo {
+  0%, 12% { background-position: 100% 50%; }
+  42%, 62% { background-position: 0% 50%; }
+  92%, 100% { background-position: 100% 50%; }
+}
+.rolachilles00 .rolachilles06 {
+  padding: 17px 22px 20px;
+  color: #cecac3;
+  font: 400 14px/1.7 var(--ra-fuente);
+  text-align: justify;
+  hyphens: auto;
+}
+.rolachilles00 .rolachilles06 p { margin: 0; color: inherit; font: inherit; text-align: inherit; }
+.rolachilles00 .rolachilles06 p + p { margin-top: 1em; }
+.rolachilles00 .rolachilles06 :is(b,strong,i,em,u,a) { color: var(--ra-oro); }
+.rolachilles00 .rolachilles06 :is(b,strong) { font-weight: 700; }
+.rolachilles00 .rolachilles06 :is(u,a) { text-underline-offset: .18em; }
+@container (max-width: 340px) {
+  .rolachilles00 .rolachilles02, .rolachilles00 .rolachilles06 { padding-inline: 14px; }
+  .rolachilles00 .rolachilles06 { text-align: left; }
+  .rolachilles00 .rolachilles03 { font-size: 28px; }
+  .rolachilles00 .rolachilles05 { flex-basis: 25px; height: 25px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rolachilles00 .rolachilles05 { transition: none; }
+  .rolachilles00 .rolachilles05::before { animation: none; background-position: 60% 50%; }
+}
+
+body.rolachillesVista { background: #111112; margin: 0; padding: clamp(10px,4vw,45px) 10px; }
