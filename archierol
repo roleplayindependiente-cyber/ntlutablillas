@@ -1,0 +1,40 @@
+.rolachilles00 {
+  --ra-oro: #c5ab76;
+  --ra-marfil: #eee6d8;
+  --ra-fuente: "Poppins", Arial, sans-serif;
+  color-scheme: dark;
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 450px;
+  margin: 0 auto;
+  padding: 9px;
+  border: 1px solid #2e2b25;
+  border-radius: 12px;
+  background: #191919;
+  color: #cecac3;
+  font: 400 14px/1.7 var(--ra-fuente);
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.rolachilles00 * { box-sizing: border-box; }
+.rolachilles00 .rolachilles01 {
+  overflow: hidden;
+  border: 1px solid rgba(197,171,118,.17);
+  border-radius: 7px;
+  background: #1c1c1c;
+}
+.rolachilles00 .rolachilles02 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 22px 13px;
+  background: #1b1b1b;
+  border-bottom: 1px solid rgba(197,171,118,.17);
+}
+.rolachilles00 .rolachilles02 > div { min-width: 0; }
+.rolachilles00 .rolachilles03 {
+  display: block;
